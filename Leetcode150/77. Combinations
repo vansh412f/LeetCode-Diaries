@@ -1,0 +1,18 @@
+class Solution {
+    public List<List<Integer>> combine(int n, int k) {
+        List<List<Integer>> res = new ArrayList<>();
+        backtrack(n,k, res, new ArrayList<>(), 0);
+        return res;
+    }
+    public void backtrack(int n, int k , List<List<Integer>> res, List<Integer> temp, int last){
+        if(temp.size() == k){
+            res.add(new ArrayList<>(temp));
+            return;
+        }
+        for(int i = last + 1; i<= n; i++){
+            temp.add(i);
+            backtrack(n, k, res, temp, i);
+            temp.remove(temp.size() - 1);
+        }
+    }
+}
