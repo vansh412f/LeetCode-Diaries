@@ -1,0 +1,24 @@
+class Solution {
+    public List<String> generateParenthesis(int n) {
+        List<String> res = new ArrayList<>();
+        backtrack(n, n, res, new StringBuilder());
+        return res;
+    }
+    public void backtrack(int o, int c, List<String> res, StringBuilder s){
+        if(o == 0 && c == 0){
+            String a = s.toString();
+            res.add(a);
+            return ;
+        }
+        if( o > 0){
+            s.append('(');
+            backtrack(o-1, c, res, s);
+            s.deleteCharAt(s.length() - 1);
+        }
+        if( c > o){
+            s.append(')') ;
+            backtrack(o, c -1, res, s);
+            s.deleteCharAt(s.length() - 1);
+        }
+    }
+}
