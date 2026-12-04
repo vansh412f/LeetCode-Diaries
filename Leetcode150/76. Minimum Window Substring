@@ -1,0 +1,45 @@
+class Solution {
+    public String minWindow(String s, String t) {
+        if (s.length() < t.length()) return "";
+        HashMap<Character, Integer> tm = new HashMap<>();
+        HashMap<Character, Integer> sm = new HashMap<>();
+
+        for(char ch : t.toCharArray()){
+            tm.put(ch, tm.getOrDefault(ch, 0) + 1);
+        }
+
+        int req = tm.size(); 
+        int done = 0;
+
+        int left = 0;
+        int min = Integer.MAX_VALUE;
+        int start = 0;
+
+        for(int right =0; right < s.length(); right++){
+            char ch = s.charAt(right);
+
+            if(tm.containsKey(ch)){
+                sm.put(ch, sm.getOrDefault(ch, 0) + 1);
+
+                if (sm.get(ch).intValue() == tm.get(ch).intValue()) done++;
+            }
+            
+            while(done == req){
+                if(right - left + 1 < min){
+                    min = right - left + 1;
+                    start = left;
+                }
+                char chl = s.charAt(left);
+
+                if(tm.containsKey(chl)){
+                    sm.put(chl, sm.get(chl) - 1);
+                    if(sm.get(chl) < tm.get(chl)) done--;
+                }
+                left++;
+            }
+            
+        }
+        if(min == Integer.MAX_VALUE) return "";
+        return s.substring(start, start + min);
+    }
+}
