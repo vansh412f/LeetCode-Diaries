@@ -1,0 +1,50 @@
+class Solution {
+    public List<Integer> findSubstring(String s, String[] words) {
+        List<Integer> l = new ArrayList<>();
+        HashMap<String, Integer> map = new HashMap<>();
+        for(String a: words){
+            map.put(a, map.getOrDefault(a,0) + 1);
+        }
+
+        int size = words[0].length();
+
+        for(int i =0; i< size; i++){
+            HashMap<String, Integer> curr = new HashMap<>();
+            int left = i;
+            int count =0;
+            for(int right = i; right < s.length() - size + 1; right+=size){
+                String b = s.substring(right, right + size);
+                if(!map.containsKey(b)){
+                    curr.clear();
+                    count = 0;
+                    left = right + size;
+                    continue;
+                }
+
+                curr.put(b, curr.getOrDefault(b, 0) + 1);
+                count++;
+                
+                while(curr.get(b) > map.get(b)){
+                    String leftw = s.substring(left, left+size);
+                    curr.put(leftw, curr.get(leftw) - 1);
+                    if(curr.get(leftw) == 0) curr.remove(leftw);
+                    count--;
+                    left += size;
+                }
+
+                if(count == words.length){
+                    l.add(left);
+                    String leftw = s.substring(left, left+size);
+                    curr.put(leftw, curr.get(leftw) - 1);
+                    if(curr.get(leftw) == 0) curr.remove(leftw);
+                    count--;
+                    left += size;
+                    continue;
+                }
+
+
+            }
+        }
+        return l;
+    }
+}
