@@ -1,0 +1,31 @@
+class Solution {
+    public int minimumBuckets(String hamsters) {
+        if(hamsters.indexOf("HHH") != -1) return -1;
+        int n = hamsters.length();
+        if(n == 1 && hamsters.charAt(0) == 'H') return -1;
+        if(n >= 2){
+            if((hamsters.charAt(0) == 'H' && hamsters.charAt(1) == 'H') || (hamsters.charAt(n-1) == 'H' && hamsters.charAt(n-2) == 'H')){
+                return -1;
+            }
+        }
+        int count = 0;
+        for(int i =0; i< n; i++){
+            if((i == 0 || i == n-1) && hamsters.charAt(i) == 'H'){
+                count++;
+                i+=2;
+                continue;
+            }
+
+            if(hamsters.charAt(i) == 'H'){
+                if(hamsters.charAt(i+1) == '.'){
+                    count++;
+                    i+= 2;
+                } else{
+                    count++;
+                }
+            }
+        }
+        return count;
+
+    }
+}
