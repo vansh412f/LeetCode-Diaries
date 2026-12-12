@@ -1,0 +1,14 @@
+class Solution {
+    public long maxProduct(int[] nums) {
+        Arrays.sort(nums);
+        int n = nums.length;
+        int first = Math.max(Math.abs(nums[0]), Math.abs(nums[n-1]));
+        int second = 0;
+        if(first == nums[n-1]){
+            second = Math.max(Math.abs(nums[n-2]), Math.abs(nums[0]));
+        } else{
+            second = Math.max(Math.abs(nums[1]),Math.abs(nums[n-1]));
+        }
+        return (long) first*second* 100000;
+    }
+}
