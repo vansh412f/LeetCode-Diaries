@@ -1,0 +1,16 @@
+class Solution {
+    public String replaceDigits(String s) {
+        StringBuilder sb = new StringBuilder();
+        char prev = 'a';
+        for(char ch : s.toCharArray()){
+            if(Character.isLetter(ch)){
+                sb.append(ch);
+                prev = ch;
+            } else{
+                int shift = ch - '0';
+                sb.append((char) (prev +  shift));
+            }
+        }
+        return sb.toString();
+    }
+}
