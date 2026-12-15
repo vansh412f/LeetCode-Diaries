@@ -1,0 +1,40 @@
+class Solution {
+    public int minMutation(String startGene, String endGene, String[] bank) {
+        Queue<String> q = new LinkedList<>();
+        HashSet<String> set = new HashSet<>();
+        for(String s: bank){
+            set.add(s);
+        }
+        if(!set.contains(endGene)) return -1;
+
+        HashSet<String> vis = new HashSet<>();
+        q.offer(startGene);
+        vis.add(startGene);
+        int level = 0;
+
+        while(!q.isEmpty()){
+            int size = q.size();
+            while( size > 0 ){
+                String curr = q.poll();
+                if(curr.equals(endGene)) return level;
+                for(String s: bank){
+                    if(!vis.contains(s) && diff(s, curr) == 1){
+                        q.offer(s);
+                        vis.add(s);
+                    }
+                }
+                size--;
+            }
+            level++;
+        }
+        return -1;
+    }
+    public int diff(String a, String b){
+        int c =0;
+        for(int i =0; i< a.length(); i++){
+            if(a.charAt(i) != b.charAt(i)) c++;
+            if(c>1) return 0;
+        }
+        return 1;
+    }
+}
