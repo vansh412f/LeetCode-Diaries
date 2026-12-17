@@ -1,0 +1,46 @@
+class Solution {
+    public int longestArithmetic(int[] nums) {
+        int n = nums.length;
+        int [] left = new int[n];
+        int [] right = new int[n];
+        left[0] = 1; left[1] = 2;
+        right[n-1] = 1; right[n-2] = 2;
+        for(int i =2; i< n; i++){
+            int d = nums[i-1] - nums[i-2];
+            if(nums[i] - nums[i-1] == d) left[i] = 1 + left[i-1];
+            else left[i] =2;
+        }
+        for(int i = n-3; i>=0; i--){
+            int d = nums[i+2] - nums[i+1];
+            if(nums[i+1] - nums[i] == d) right[i] = 1 + right[i+1];
+            else right[i] =2;
+        }
+        // for(int num: left) System.out.println(num);
+        // for(int num: right) System.out.println(num);
+        int max = Math.max(1 + right[1], 1 + left[n-2]);
+        for(int i =1; i < n-1; i++){
+            if(i == n-2){
+                int d1 = nums[i-1] - nums[i-2];
+                if(nums[i+1] - nums[i-1] == 2*d1){
+                    max = Math.max(max, 1 + left[i-1] + right[i+1]);
+                }
+            } else if(i == 1){
+                int d2 = nums[i+2] - nums[i+1];
+                if(nums[i+1] - nums[i-1] == 2*d2){
+                    max = Math.max(max, 1 + left[i-1] + right[i+1]);
+                }
+            } else{
+                int d1 = nums[i-1] - nums[i-2];
+                int d2 = nums[i+2] - nums[i+1];
+                int gap = nums[i+1] - nums[i-1];
+
+                if (gap == 2*d2) max = Math.max(max, 2 + right[i+1]);
+                if (gap == 2*d1) max = Math.max(max, 2 + left[i-1]);            
+                if (d1 == d2 && gap == 2*d1)
+                    max = Math.max(max, 1 + left[i-1] + right[i+1]); 
+            }
+            max = Math.max(max, Math.max(1+left[i-1], 1+ right[i+1]));
+        }
+        return max;
+    }
+}
