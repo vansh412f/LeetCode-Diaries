@@ -1,0 +1,35 @@
+class Solution {
+    int ans =0;
+    public int totalNQueens(int n) {
+        int [][] board = new int[n][n];
+        backtrack(board, 0);
+        return ans;
+    }
+    public void backtrack(int [][] board, int r){
+        if(r == board.length) {
+            ans++;
+            return;
+        }
+        for(int c =0; c < board.length ; c++){
+            if(isValid(board, r, c)){
+                board[r][c] = 1;
+                backtrack(board, r+1);
+                board[r][c] = 0;
+            }
+        }
+    }
+    public boolean isValid(int [][] board, int r, int c){
+        for(int i =0; i< r; i++){
+            if(board[i][c] == 1) return false;
+        }
+
+        for (int i = r - 1, j = c - 1; i >= 0 && j >= 0; i--, j--) {
+            if (board[i][j] == 1) return false;
+        }
+
+        for (int i = r - 1, j = c + 1; i >= 0 && j < board.length; i--, j++) {
+            if (board[i][j] == 1) return false;
+        }
+        return true;
+    }
+}
