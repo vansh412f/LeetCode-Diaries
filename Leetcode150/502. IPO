@@ -1,0 +1,29 @@
+class Solution {
+    public int findMaximizedCapital(int k, int w, int[] profits, int[] capital) {
+        PriorityQueue<int[]> minCap = new PriorityQueue<>((a, b) -> (a[1] - b[1]));
+        PriorityQueue<int[]> maxProf = new PriorityQueue<>((a, b) -> (b[0] - a[0]));
+
+        int n = profits.length;
+        for (int i = 0; i < n; i++) {
+            minCap.add(new int[] { profits[i], capital[i] });
+        }
+
+        while (k > 0) {
+            if (!minCap.isEmpty()) {
+                int[] arr = minCap.peek();
+                if (w >= arr[1]) {
+                    maxProf.add(minCap.poll());
+                    continue;
+                }
+            }
+            
+            if (!maxProf.isEmpty()) {
+                int[] temp = maxProf.poll();
+                w += temp[0];
+                k--;
+            } else break;
+        }
+        return w;
+
+    }
+}
